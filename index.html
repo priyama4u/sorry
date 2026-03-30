@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Simon ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #ffd6e0, #ffe6f0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Container */
+.container {
+    text-align: center;
+}
+
+/* Cat Image Animation */
+.cat {
+    width: 200px;
+    animation: breathe 3s ease-in-out infinite,
+               float 4s ease-in-out infinite;
+    transition: 0.5s;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+}
+
+/* Happy state */
+.cat.happy {
+    animation: jump 0.6s ease, glow 1s infinite alternate;
+}
+
+/* Title */
+h1 {
+    color: #ff4d6d;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* Button */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* Hidden message */
+.hidden {
+    display: none;
+    color: green;
+    margin-top: 10px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+}
+
+/* Animations */
+@keyframes breathe {
+    0%,100% { transform: scale(1);}
+    50% { transform: scale(1.05);}
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0);}
+    50% { transform: translateY(-10px);}
+}
+
+@keyframes jump {
+    0% { transform: translateY(0);}
+    50% { transform: translateY(-25px);}
+    100% { transform: translateY(0);}
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px pink);}
+    to { filter: drop-shadow(0 0 20px red);}
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1);}
+    50% { transform: scale(1.1);}
+    100% { transform: scale(1);}
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,77,109,0.6);}
+    70% { box-shadow: 0 0 0 15px rgba(255,77,109,0);}
+    100% { box-shadow: 0 0 0 0 rgba(255,77,109,0);}
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1;}
+    100% { transform: translateY(-100vh); opacity: 0;}
+}
+.margin{
+    margin-left: 20px;
+    margin-right: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <!-- YOUR CAT IMAGE -->
+    <img src="love.gif" id="cat" class="cat">
+
+    <h1>I'm Sorry Simon 💔</h1>
+
+    <p class="margin">I didn’t mean to hurt you… please don’t stay upset with me.</p>
+    <p class="margin">
+        Thaiva seithu na ethachum sonna enkitta pesa try pannunga, na unga kitta enna 
+        panalum na call attend panni pesuren illa. neenga mansula onnu vachitu enkitta oru mathiri nadanthukathinga ...
+        ennaikum  athu
+        namaku nallathu illa.<span  style="color: red; font-weight: 700;">I Love you @SIMON</span>  always. Ne solra mathiri ennala vera yaraiyum kalyanam pana mudiyathu. 
+    </p>
+
+    <button onclick="forgive()">Forgive Me 🙏</button>
+
+    <p id="msg" class="hidden">
+        I promise I’ll make things right ❤️
+    </p>
+</div>
+
+<script>
+function forgive() {
+    const cat = document.getElementById("cat");
+
+    // Add happy animation
+    cat.classList.add("happy");
+
+    document.getElementById("msg").style.display = "block";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
